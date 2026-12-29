@@ -43,9 +43,10 @@ current tunnel.
 `POST /connect` also rejects empty bodies, unknown fields, and trailing JSON
 values with `400 Bad Request`.
 
-`/server-info` reports `ip_leak` as `null` when leak analysis is unavailable;
-otherwise it is a JSON boolean. `dns_server` is the first address returned by
-the effective-resolver DNS probe, when available.
+`/server-info` always reports `ip_leak` as `null` and `leak_status` as
+`"unknown"` — IP leak analysis is documented in the response schema but not
+yet implemented. `dns_server` is the first address returned by the
+effective-resolver DNS probe, when available.
 
 `POST /refresh` returns `409 Conflict` while protected mode is active. Profile
 changes are rejected in that state because the installed PF allowlist cannot
